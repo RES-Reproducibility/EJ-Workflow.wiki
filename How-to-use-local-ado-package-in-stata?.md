@@ -13,3 +13,6 @@ adopath ++ "path/to/their/ADO-FILES"
 ```
 
 where the first part clears out the list, where the `adopath ++ ` means to add to the `adopath` the following location.
+
+
+There is comprehensive guidance on this issue provided by Julian Reif [here](https://julianreif.com/guide/#libraries).
