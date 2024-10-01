@@ -57,6 +57,8 @@ while `"`1'"' != "" {
 }
 ```
 
+you can also manually change this list by typing `adopath - "/Users/floswald/Documents/Stata/ado/personal/"` for instance. (the `-` means to remove, the `+` means to add...)
+
 do `adopath` again to check that the list is now reduced to base stata locations (you need those). Further, type
 
 ```
