@@ -32,7 +32,7 @@ If the displayed numbers are not identical, it needs to be reported with a refer
 
 ### Which libraries are required?
 
-> tl;dr : use nuvolos, which by default has *no* libraries installed.
+> tl;dr : use nuvolos, which by default has *no* libraries installed. Therefore, if the authors did not specify library `xyz` in their readme and we run it, there will be an error.
 
 There is no way to get a list of required libraries out of a stata project by just looking at the code. This is because there is no notion of loading a library in stata. Built-in commands and user contributed commands look the same. So it’s basically impossible to know from the outset which packages need to be installed, if the author does not tell you explicitly. 
 Before you try to run *anything*, you should clear out your stata searchpath for the current session (closing and opening will reset everything to normal, so don’t worry). So, by default stata looks in a few locations on your computer for installed packages. you can see those by typing `adopath`:
