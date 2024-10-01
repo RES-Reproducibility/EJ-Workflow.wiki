@@ -66,9 +66,7 @@ Correct. They have to cite all external data (including data generated in their 
 <br>
 
 > Where can I find the uploaded files in _nuvolos_?
-
 in the `/files` folder.
-![image (5)](https://github.com/RES-Reproducibility/EJ-Workflow/assets/1021558/1eabccde-778f-4b98-a78c-9be735e5669f)
 
 
  
