@@ -1,7 +1,7 @@
 Welcome to the wiki of RES replicators!
 
 
-## Here we collect some FAQs
+## Common FAQs
 
 > To what extent are we supposed to modify the code to make it run?
 
@@ -28,9 +28,110 @@ If the displayed numbers are not identical, it needs to be reported with a refer
 <br>
 <br>
 
+## Stata
 
-### Matlab FAQs
+### Which libraries are required?
 
+> tl;dr : use nuvolos, which by default has *no* libraries installed.
+
+There is no way to get a list of required libraries out of a stata project by just looking at the code. This is because there is no notion of loading a library in stata. Built-in commands and user contributed commands look the same. So it’s basically impossible to know from the outset which packages need to be installed, if the author does not tell you explicitly. 
+Before you try to run *anything*, you should clear out your stata searchpath for the current session (closing and opening will reset everything to normal, so don’t worry). So, by default stata looks in a few locations on your computer for installed packages. you can see those by typing `adopath`:
+
+```
+. adopath
+  [1]  (BASE)      "/Applications/Stata 18.0/ado/base/"
+  [2]  (SITE)      "/Applications/Stata 18.0/ado/site/"
+  [3]              "."
+  [4]  (PERSONAL)  "/Users/floswald/Documents/Stata/ado/personal/"
+  [5]  (PLUS)      "/Users/floswald/Library/Application Support/Stata/ado/plus/"
+  [6]  (OLDPLACE)  "~/ado/"
+```
+
+You see, if you had installed, say, the package `estout` some time ago, and the author uses `estout` in their code, this will just run, even if they did not explicitly tell us that one needs the `estout` library for this. So: you need to clear out the above list, so that it does not look in your system locations. Here’s one way. just copy and paste:
+
+```
+tokenize `"$S_ADO"', parse(";")
+while `"`1'"' != "" {
+  if `"`1'"'!="BASE" cap adopath - `"`1'"'
+  macro shift
+}
+```
+
+do `adopath` again to check that the list is now reduced to base stata locations (you need those). Further, type
+
+```
+which ado
+```
+
+in stata to check that there is no libraries “installed” right now (stata can’t see those installed).
+
+next, you tell stata to look for (and install) any libraries in a dedicated folder inside the replication package. you create a new folder inside their replication package. call it something like `adofiles` or so. Once you are done, navigate to the replication package with stata:
+
+```
+cd 3-replication-package
+adopath ++ "./adofiles/"
+```
+
+This would be enough if the author provides all libraries within their package which is often not the case. Often they tell us to `ssc install` this and that package. That goes to another location. It’s listed here:
+
+```
+. sysdir list
+   STATA:  /Applications/Stata 18.0/
+    BASE:  /Applications/Stata 18.0/ado/base/
+    SITE:  /Applications/Stata 18.0/ado/site/
+    PLUS:  /Users/floswald/Library/Application Support/Stata/ado/plus/
+PERSONAL:  /Users/floswald/Documents/Stata/ado/personal/
+OLDPLACE:  ~/ado/
+```
+
+we need to swap the entry for the `PLUS` field. that’s where `ssc install` will put stuff. So (I created an extra folder `statalibs` here, you can use the same folder `adofiles` from above if you want…)
+
+```
+sysdir set PLUS /Users/floswald/statalibs
+```
+
+Then make sure the following is all true. i’m first trying to execute a few commands which I knew were installed in my system (`reghdfe`) and now don’t work any more. That’s great. now you start to run the code of the authors. It will throw an error each time they are using a command which is not base stata, you add it to your report, you install it with ssc install or whichever way.
+Finally to illustrate what installing packages does, observe the following:
+
+```
+. sysdir
+   STATA:  /Applications/Stata 18.0/
+    BASE:  /Applications/Stata 18.0/ado/base/
+    SITE:  /Applications/Stata 18.0/ado/site/
+    PLUS:  /Users/floswald/statalibs/
+PERSONAL:  /Users/floswald/Documents/Stata/ado/personal/
+OLDPLACE:  ~/ado/
+
+. reghdfe
+command reghdfe is unrecognized
+r(199);
+
+. ado
+
+. adopath
+  [1]              "statalibs"
+  [2]  (BASE)      "/Applications/Stata 18.0/ado/base/"
+
+. ssc install binscatter
+checking binscatter consistency and verifying not already installed...
+installing into /Users/floswald/statalibs/...
+installation complete.
+
+. which binscatter
+statalibs/b/binscatter.ado
+*! version 7.02  24nov2013  Michael Stepner, stepner@mit.edu
+
+. ssc install reghdfe
+checking reghdfe consistency and verifying not already installed...
+installing into /Users/floswald/statalibs/...
+installation complete.
+
+. which reghdfe
+statalibs/r/reghdfe.ado
+*! version 6.12.3 08aug2023
+```
+
+## Matlab
 
 > Author code contains `parpool(12)` (which breaks as soon as the machine does not have at least 12 cores) - can I change it to `parpool()`  which takes as default the number of cores of the machine.
 
