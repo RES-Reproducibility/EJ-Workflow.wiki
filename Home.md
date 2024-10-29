@@ -28,16 +28,16 @@ If the displayed numbers are not identical, it needs to be reported with a refer
 <br>
 <br>
 
-##Nuvolos
+## Nuvolos
 
 > I have to run a script that takes several hours to run on Nuvolos. When I log in again, I find that Nuvolos has shut down my app. 
 How to prevent Nuvolos from shutting down apps for inactivity?
 
 Nuvolos has a 6-hour standard timeout at the moment of writing (October 2024). You can change the settings of your apps to increase the timeout due to inactivity up to a max of 24 hours. This can be achieved by clicking on the "Actions" options of your app in the "Applications" view, selecting "Configure" and moving the "Inactivity limit" slider to the right.
 
-![timeout_1](https://github.com/user-attachments/assets/dfcbafef-17be-4410-9c97-c99fff5f98c4)
+![timeout_1_resized](https://github.com/user-attachments/assets/9da7bc3e-0ca8-48f2-9fe9-0a70066adb4d)
 
-![timeout_2](https://github.com/user-attachments/assets/f97ac5a8-d640-4518-b313-3afd5fa76c2b)
+![timeout_2_resized](https://github.com/user-attachments/assets/6c39334d-f32c-462c-93c6-536631c104d1)
 
 <br>
 
